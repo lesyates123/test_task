@@ -1,6 +1,7 @@
 import { test, expect } from "../../tests/fixtures/ui";
 
 test("Complete checkout", async ({
+  testData,
   loginPage,
   inventoryPage,
   cartPage,
@@ -8,11 +9,11 @@ test("Complete checkout", async ({
   checkoutOverviewPage,
   checkoutCompletePage,
 }) => {
-  await loginPage.login("standard_user", "secret_sauce");
+  await loginPage.login(testData.users.standard);
   await inventoryPage.addFirstProductToCart();
   await inventoryPage.openCart();
   await cartPage.proceedToCheckout();
-  await checkoutPage.fillCustomerDetails("Ada", "Lovelace", "01001");
+  await checkoutPage.fillCustomerDetails(testData.checkoutCustomer);
   await checkoutPage.continueCheckout();
   await expect(checkoutOverviewPage.getPageTitle()).toBeVisible();
   await checkoutOverviewPage.finishCheckout();

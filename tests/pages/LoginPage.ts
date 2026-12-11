@@ -1,6 +1,11 @@
 import { expect } from "@playwright/test";
 import { BasePage } from "./BasePage";
 
+type Credentials = {
+  username: string;
+  password: string;
+};
+
 export class LoginPage extends BasePage {
   private readonly usernameInput = this.page.getByPlaceholder("Username");
   private readonly passwordInput = this.page.getByPlaceholder("Password");
@@ -9,12 +14,12 @@ export class LoginPage extends BasePage {
   });
   private readonly errorMessage = this.page.locator('[data-test="error"]');
 
-  async login(username: string, password: string): Promise<void> {
+  async login(credentials: Credentials): Promise<void> {
     await expect(async () => {
       await this.navigate();
       await this.waitUntilReady();
-      await this.usernameInput.fill(username);
-      await this.passwordInput.fill(password);
+      await this.usernameInput.fill(credentials.username);
+      await this.passwordInput.fill(credentials.password);
       await this.loginButton.click();
     }).toPass({
       timeout: 60_000,

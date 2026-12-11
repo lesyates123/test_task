@@ -1,6 +1,7 @@
 import { test, expect } from "../fixtures/ui";
 
 test("checkout completes successfully", async ({
+  testData,
   loginPage,
   inventoryPage,
   cartPage,
@@ -8,11 +9,11 @@ test("checkout completes successfully", async ({
   checkoutOverviewPage,
   checkoutCompletePage,
 }) => {
-  await loginPage.login("standard_user", "secret_sauce");
+  await loginPage.login(testData.users.standard);
   await inventoryPage.addFirstProductToCart();
   await inventoryPage.openCart();
   await cartPage.proceedToCheckout();
-  await checkoutPage.fillCustomerDetails("Ada", "Lovelace", "01001");
+  await checkoutPage.fillCustomerDetails(testData.checkoutCustomer);
   await checkoutPage.continueCheckout();
 
   await expect(checkoutOverviewPage.getPageTitle()).toBeVisible();
@@ -21,12 +22,13 @@ test("checkout completes successfully", async ({
 });
 
 test("checkout rejects an empty required field", async ({
+  testData,
   loginPage,
   inventoryPage,
   cartPage,
   checkoutPage,
 }) => {
-  await loginPage.login("standard_user", "secret_sauce");
+  await loginPage.login(testData.users.standard);
   await inventoryPage.addFirstProductToCart();
   await inventoryPage.openCart();
   await cartPage.proceedToCheckout();

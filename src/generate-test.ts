@@ -34,8 +34,8 @@ function renderTest(caseText: string): string {
   if (text.includes("login") && text.includes("standard_user")) {
     return `import { test, expect } from "../../tests/fixtures/ui";
 
-test(${titleLiteral}, async ({ loginPage, inventoryPage }) => {
-  await loginPage.login("standard_user", "secret_sauce");
+test(${titleLiteral}, async ({ testData, loginPage, inventoryPage }) => {
+  await loginPage.login(testData.users.standard);
   await expect(inventoryPage.getUrl()).toMatch(/inventory\\.html$/);
   await expect(inventoryPage.getPageTitle()).toBeVisible();
 });
@@ -46,6 +46,7 @@ test(${titleLiteral}, async ({ loginPage, inventoryPage }) => {
     return `import { test, expect } from "../../tests/fixtures/ui";
 
 test(${titleLiteral}, async ({
+  testData,
   loginPage,
   inventoryPage,
   cartPage,
@@ -53,11 +54,11 @@ test(${titleLiteral}, async ({
   checkoutOverviewPage,
   checkoutCompletePage,
 }) => {
-  await loginPage.login("standard_user", "secret_sauce");
+  await loginPage.login(testData.users.standard);
   await inventoryPage.addFirstProductToCart();
   await inventoryPage.openCart();
   await cartPage.proceedToCheckout();
-  await checkoutPage.fillCustomerDetails("Ada", "Lovelace", "01001");
+  await checkoutPage.fillCustomerDetails(testData.checkoutCustomer);
   await checkoutPage.continueCheckout();
   await expect(checkoutOverviewPage.getPageTitle()).toBeVisible();
   await checkoutOverviewPage.finishCheckout();
@@ -71,8 +72,13 @@ test(${titleLiteral}, async ({
   if (text.includes("add") && text.includes("cart")) {
     return `import { test, expect } from "../../tests/fixtures/ui";
 
-test(${titleLiteral}, async ({ loginPage, inventoryPage, cartPage }) => {
-  await loginPage.login("standard_user", "secret_sauce");
+test(${titleLiteral}, async ({
+  testData,
+  loginPage,
+  inventoryPage,
+  cartPage,
+}) => {
+  await loginPage.login(testData.users.standard);
   await inventoryPage.addFirstProductToCart();
   await expect(inventoryPage.getCartBadge()).toHaveText("1");
   await inventoryPage.openCart();

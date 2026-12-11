@@ -1,10 +1,11 @@
 import { expect, test } from "../fixtures/ui";
 
 test("standard_user logs in and sees the catalog", async ({
+  testData,
   loginPage,
   inventoryPage,
 }) => {
-  await loginPage.login("standard_user", "secret_sauce");
+  await loginPage.login(testData.users.standard);
 
   await expect(inventoryPage.getUrl()).toMatch(/inventory\.html$/);
   await expect(inventoryPage.getPageTitle()).toBeVisible();

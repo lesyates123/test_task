@@ -47,6 +47,7 @@ UI tests use a layered POM:
 - `AuthenticatedPage` inherits from `BasePage` and owns the cart header controls.
 - `LoginPage`, `InventoryPage`, `CartPage`, `CheckoutPage`, `CheckoutOverviewPage`, and `CheckoutCompletePage` own page-specific selectors and actions.
 - `tests/fixtures/ui.ts` provides page objects through fixtures and adds `beforeEach`/`afterEach` hooks.
+- `testData` fixture owns credentials, checkout customer details, and sort options; specs do not pass those values as literals.
 
 The `beforeEach` hook retries navigation until the login page is ready; `afterEach` fails tests on uncaught browser page errors.
 

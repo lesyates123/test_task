@@ -1,5 +1,11 @@
 import { AuthenticatedPage } from "./AuthenticatedPage";
 
+type CheckoutCustomer = {
+  firstName: string;
+  lastName: string;
+  postalCode: string;
+};
+
 export class CheckoutPage extends AuthenticatedPage {
   private readonly firstNameInput = this.page.getByPlaceholder("First Name");
   private readonly lastNameInput = this.page.getByPlaceholder("Last Name");
@@ -10,14 +16,10 @@ export class CheckoutPage extends AuthenticatedPage {
   });
   private readonly errorMessage = this.page.locator('[data-test="error"]');
 
-  async fillCustomerDetails(
-    firstName: string,
-    lastName: string,
-    postalCode: string,
-  ): Promise<void> {
-    await this.firstNameInput.fill(firstName);
-    await this.lastNameInput.fill(lastName);
-    await this.postalCodeInput.fill(postalCode);
+  async fillCustomerDetails(customer: CheckoutCustomer): Promise<void> {
+    await this.firstNameInput.fill(customer.firstName);
+    await this.lastNameInput.fill(customer.lastName);
+    await this.postalCodeInput.fill(customer.postalCode);
   }
 
   async continueCheckout(): Promise<void> {
