@@ -1,10 +1,7 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "../../tests/fixtures/ui";
 
-test("Successful login", async ({ page }) => {
-  await page.goto("/");
-  await page.getByPlaceholder("Username").fill("standard_user");
-  await page.getByPlaceholder("Password").fill("secret_sauce");
-  await page.getByRole("button", { name: "Login" }).click();
-  await expect(page).toHaveURL(/inventory\.html$/);
-  await expect(page.getByText("Products", { exact: true })).toBeVisible();
+test("Successful login", async ({ loginPage, inventoryPage }) => {
+  await loginPage.login("standard_user", "secret_sauce");
+  await expect(inventoryPage.getUrl()).toMatch(/inventory\.html$/);
+  await expect(inventoryPage.getPageTitle()).toBeVisible();
 });

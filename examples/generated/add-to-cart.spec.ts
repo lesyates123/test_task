@@ -1,12 +1,9 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "../../tests/fixtures/ui";
 
-test("Add a product to the cart", async ({ page }) => {
-  await page.goto("/");
-  await page.getByPlaceholder("Username").fill("standard_user");
-  await page.getByPlaceholder("Password").fill("secret_sauce");
-  await page.getByRole("button", { name: "Login" }).click();
-  await page.getByRole("button", { name: "Add to cart" }).first().click();
-  await expect(page.locator(".shopping_cart_badge")).toHaveText("1");
-  await page.locator(".shopping_cart_link").click();
-  await expect(page.locator(".cart_item")).toHaveCount(1);
+test("Add a product to the cart", async ({ loginPage, inventoryPage, cartPage }) => {
+  await loginPage.login("standard_user", "secret_sauce");
+  await inventoryPage.addFirstProductToCart();
+  await expect(inventoryPage.getCartBadge()).toHaveText("1");
+  await inventoryPage.openCart();
+  await expect(cartPage.getCartItems()).toHaveCount(1);
 });

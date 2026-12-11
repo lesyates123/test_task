@@ -39,6 +39,17 @@ Reports are written to `playwright-report/` and `test-results/`. GitHub Actions 
 
 ## Coverage
 
+### Page Object Model
+
+UI tests use a layered POM:
+
+- `BasePage` contains shared navigation and page access.
+- `AuthenticatedPage` inherits from `BasePage` and owns the cart header controls.
+- `LoginPage`, `InventoryPage`, `CartPage`, `CheckoutPage`, `CheckoutOverviewPage`, and `CheckoutCompletePage` own page-specific selectors and actions.
+- `tests/fixtures/ui.ts` provides page objects through fixtures and adds `beforeEach`/`afterEach` hooks.
+
+The `beforeEach` hook retries navigation until the login page is ready; `afterEach` fails tests on uncaught browser page errors.
+
 ### UI: 9 tests
 
 Positive/main scenarios:
@@ -78,7 +89,7 @@ The suite uses public demo environments and does not require application credent
 
 ## Text-to-Playwright converter
 
-`src/generate-test.ts` accepts a text case with steps and an expected result, recognizes the supported scenario patterns, and emits runnable Playwright TypeScript. It is deterministic and headless; no external model or secret is required. The converter currently supports successful login, add-to-cart, and complete checkout. Unsupported patterns fail explicitly instead of emitting a guess.
+`src/generate-test.ts` accepts a text case with steps and an expected result, recognizes the supported scenario patterns, and emits runnable Playwright TypeScript using the shared POM fixtures. It is deterministic and headless; no external model or secret is required. The converter currently supports successful login, add-to-cart, and complete checkout. Unsupported patterns fail explicitly instead of emitting a guess.
 
 The three checked-in examples are in [examples/cases/](examples/cases/) and [examples/generated/](examples/generated/). Run all generated examples with:
 

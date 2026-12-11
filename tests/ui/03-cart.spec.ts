@@ -1,29 +1,31 @@
-import { test, expect } from "../fixtures/auth";
+import { test, expect } from "../fixtures/ui";
 
 test("adding a product updates the cart badge and cart contents", async ({
-  authenticatedPage,
+  loginPage,
+  inventoryPage,
+  cartPage,
 }) => {
-  await authenticatedPage
-    .getByRole("button", { name: "Add to cart" })
-    .first()
-    .click();
+  await loginPage.login("standard_user", "secret_sauce");
+  await inventoryPage.addFirstProductToCart();
 
-  await expect(authenticatedPage.locator(".shopping_cart_badge")).toHaveText("1");
-  await authenticatedPage.locator(".shopping_cart_link").click();
-  await expect(authenticatedPage.locator(".cart_item")).toHaveCount(1);
-  await expect(
-    authenticatedPage.locator(".inventory_item_name"),
-  ).toHaveText("Sauce Labs Backpack");
+  await expect(inventoryPage.getCartBadge()).toHaveText("1");
+  await inventoryPage.openCart();
+  await expect(cartPage.getCartItems()).toHaveCount(1);
+  await expect(cartPage.getFirstItemName()).toHaveText(
+    "Sauce Labs Backpack",
+  );
 });
 
-test("removing a product clears the cart", async ({ authenticatedPage }) => {
-  await authenticatedPage
-    .getByRole("button", { name: "Add to cart" })
-    .first()
-    .click();
-  await authenticatedPage.locator(".shopping_cart_link").click();
-  await authenticatedPage.getByRole("button", { name: "Remove" }).click();
+test("removing a product clears the cart", async ({
+  loginPage,
+  inventoryPage,
+  cartPage,
+}) => {
+  await loginPage.login("standard_user", "secret_sauce");
+  await inventoryPage.addFirstProductToCart();
+  await inventoryPage.openCart();
+  await cartPage.removeFirstItem();
 
-  await expect(authenticatedPage.locator(".cart_item")).toHaveCount(0);
-  await expect(authenticatedPage.locator(".shopping_cart_badge")).toHaveCount(0);
+  await expect(cartPage.getCartItems()).toHaveCount(0);
+  await expect(cartPage.getCartBadge()).toHaveCount(0);
 });

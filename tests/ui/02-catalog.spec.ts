@@ -1,32 +1,41 @@
-import { test, expect } from "../fixtures/auth";
+import { test, expect } from "../fixtures/ui";
 
 test("catalog displays six products with names and prices", async ({
-  authenticatedPage,
+  loginPage,
+  inventoryPage,
 }) => {
-  const items = authenticatedPage.locator(".inventory_item");
+  await loginPage.login("standard_user", "secret_sauce");
 
-  await expect(items).toHaveCount(6);
-  await expect(items.first().locator(".inventory_item_name")).toHaveText(
+  await expect(inventoryPage.getInventoryItems()).toHaveCount(6);
+  await expect(inventoryPage.getFirstProductName()).toHaveText(
     "Sauce Labs Backpack",
   );
-  await expect(items.first().locator(".inventory_item_price")).toHaveText("$29.99");
+  await expect(inventoryPage.getFirstProductPrice()).toHaveText("$29.99");
 });
 
-test("catalog supports all four sort orders", async ({ authenticatedPage }) => {
-  const sort = authenticatedPage.getByRole("combobox", {
-    name: "Sort products",
-  });
-  const names = authenticatedPage.locator(".inventory_item_name");
+test("catalog supports all four sort orders", async ({
+  loginPage,
+  inventoryPage,
+}) => {
+  await loginPage.login("standard_user", "secret_sauce");
 
-  await sort.selectOption("za");
-  await expect(names.first()).toHaveText("Test.allTheThings() T-Shirt (Red)");
+  await inventoryPage.sortBy("za");
+  await expect(inventoryPage.getFirstProductName()).toHaveText(
+    "Test.allTheThings() T-Shirt (Red)",
+  );
 
-  await sort.selectOption("az");
-  await expect(names.first()).toHaveText("Sauce Labs Backpack");
+  await inventoryPage.sortBy("az");
+  await expect(inventoryPage.getFirstProductName()).toHaveText(
+    "Sauce Labs Backpack",
+  );
 
-  await sort.selectOption("lohi");
-  await expect(names.first()).toHaveText("Sauce Labs Onesie");
+  await inventoryPage.sortBy("lohi");
+  await expect(inventoryPage.getFirstProductName()).toHaveText(
+    "Sauce Labs Onesie",
+  );
 
-  await sort.selectOption("hilo");
-  await expect(names.first()).toHaveText("Sauce Labs Fleece Jacket");
+  await inventoryPage.sortBy("hilo");
+  await expect(inventoryPage.getFirstProductName()).toHaveText(
+    "Sauce Labs Fleece Jacket",
+  );
 });

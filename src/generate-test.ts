@@ -32,54 +32,51 @@ function renderTest(caseText: string): string {
   const titleLiteral = JSON.stringify(title);
 
   if (text.includes("login") && text.includes("standard_user")) {
-    return `import { test, expect } from "@playwright/test";
+    return `import { test, expect } from "../../tests/fixtures/ui";
 
-test(${titleLiteral}, async ({ page }) => {
-  await page.goto("/");
-  await page.getByPlaceholder("Username").fill("standard_user");
-  await page.getByPlaceholder("Password").fill("secret_sauce");
-  await page.getByRole("button", { name: "Login" }).click();
-  await expect(page).toHaveURL(/inventory\\.html$/);
-  await expect(page.getByText("Products", { exact: true })).toBeVisible();
+test(${titleLiteral}, async ({ loginPage, inventoryPage }) => {
+  await loginPage.login("standard_user", "secret_sauce");
+  await expect(inventoryPage.getUrl()).toMatch(/inventory\\.html$/);
+  await expect(inventoryPage.getPageTitle()).toBeVisible();
 });
 `;
   }
 
   if (text.includes("checkout") && text.includes("complete")) {
-    return `import { test, expect } from "@playwright/test";
+    return `import { test, expect } from "../../tests/fixtures/ui";
 
-test(${titleLiteral}, async ({ page }) => {
-  await page.goto("/");
-  await page.getByPlaceholder("Username").fill("standard_user");
-  await page.getByPlaceholder("Password").fill("secret_sauce");
-  await page.getByRole("button", { name: "Login" }).click();
-  await page.getByRole("button", { name: "Add to cart" }).first().click();
-  await page.locator(".shopping_cart_link").click();
-  await page.getByRole("button", { name: "Checkout" }).click();
-  await page.getByPlaceholder("First Name").fill("Ada");
-  await page.getByPlaceholder("Last Name").fill("Lovelace");
-  await page.getByPlaceholder("Zip/Postal Code").fill("01001");
-  await page.getByRole("button", { name: "Continue" }).click();
-  await page.getByRole("button", { name: "Finish" }).click();
+test(${titleLiteral}, async ({
+  loginPage,
+  inventoryPage,
+  cartPage,
+  checkoutPage,
+  checkoutOverviewPage,
+  checkoutCompletePage,
+}) => {
+  await loginPage.login("standard_user", "secret_sauce");
+  await inventoryPage.addFirstProductToCart();
+  await inventoryPage.openCart();
+  await cartPage.proceedToCheckout();
+  await checkoutPage.fillCustomerDetails("Ada", "Lovelace", "01001");
+  await checkoutPage.continueCheckout();
+  await expect(checkoutOverviewPage.getPageTitle()).toBeVisible();
+  await checkoutOverviewPage.finishCheckout();
   await expect(
-    page.getByText("Thank you for your order!", { exact: true }),
+    checkoutCompletePage.getConfirmationMessage(),
   ).toBeVisible();
 });
 `;
   }
 
   if (text.includes("add") && text.includes("cart")) {
-    return `import { test, expect } from "@playwright/test";
+    return `import { test, expect } from "../../tests/fixtures/ui";
 
-test(${titleLiteral}, async ({ page }) => {
-  await page.goto("/");
-  await page.getByPlaceholder("Username").fill("standard_user");
-  await page.getByPlaceholder("Password").fill("secret_sauce");
-  await page.getByRole("button", { name: "Login" }).click();
-  await page.getByRole("button", { name: "Add to cart" }).first().click();
-  await expect(page.locator(".shopping_cart_badge")).toHaveText("1");
-  await page.locator(".shopping_cart_link").click();
-  await expect(page.locator(".cart_item")).toHaveCount(1);
+test(${titleLiteral}, async ({ loginPage, inventoryPage, cartPage }) => {
+  await loginPage.login("standard_user", "secret_sauce");
+  await inventoryPage.addFirstProductToCart();
+  await expect(inventoryPage.getCartBadge()).toHaveText("1");
+  await inventoryPage.openCart();
+  await expect(cartPage.getCartItems()).toHaveCount(1);
 });
 `;
   }

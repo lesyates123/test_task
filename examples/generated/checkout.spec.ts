@@ -1,19 +1,22 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "../../tests/fixtures/ui";
 
-test("Complete checkout", async ({ page }) => {
-  await page.goto("/");
-  await page.getByPlaceholder("Username").fill("standard_user");
-  await page.getByPlaceholder("Password").fill("secret_sauce");
-  await page.getByRole("button", { name: "Login" }).click();
-  await page.getByRole("button", { name: "Add to cart" }).first().click();
-  await page.locator(".shopping_cart_link").click();
-  await page.getByRole("button", { name: "Checkout" }).click();
-  await page.getByPlaceholder("First Name").fill("Ada");
-  await page.getByPlaceholder("Last Name").fill("Lovelace");
-  await page.getByPlaceholder("Zip/Postal Code").fill("01001");
-  await page.getByRole("button", { name: "Continue" }).click();
-  await page.getByRole("button", { name: "Finish" }).click();
+test("Complete checkout", async ({
+  loginPage,
+  inventoryPage,
+  cartPage,
+  checkoutPage,
+  checkoutOverviewPage,
+  checkoutCompletePage,
+}) => {
+  await loginPage.login("standard_user", "secret_sauce");
+  await inventoryPage.addFirstProductToCart();
+  await inventoryPage.openCart();
+  await cartPage.proceedToCheckout();
+  await checkoutPage.fillCustomerDetails("Ada", "Lovelace", "01001");
+  await checkoutPage.continueCheckout();
+  await expect(checkoutOverviewPage.getPageTitle()).toBeVisible();
+  await checkoutOverviewPage.finishCheckout();
   await expect(
-    page.getByText("Thank you for your order!", { exact: true }),
+    checkoutCompletePage.getConfirmationMessage(),
   ).toBeVisible();
 });

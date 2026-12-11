@@ -26,3 +26,5 @@
 3. **Wrong generator template precedence.** A checkout case contains "add" and "cart", so the add-to-cart template matched before the complete-checkout template. The checkout pattern now runs first, and generated output was compared byte-for-byte with all checked-in examples.
 4. **Fixture lifetime mismatch.** The first draft created a fixture that reused login state across tests. That would hide isolation issues. The fixture now logs in per test and is only used for authenticated UI flows.
 5. **Incomplete API cleanup verification.** A delete response alone was not enough. The lifecycle test now performs a follow-up GET and asserts 404.
+6. **UI tests still used direct page commands.** The first POM refactor left navigation and assertions spread across specs. Selectors and actions now live in inherited page objects, while fixture hooks own setup and browser-error checks.
+7. **Intermittent blank responses from Sauce Demo.** Several parallel runs loaded a blank page despite a successful navigation. The shared `beforeEach` hook now retries navigation until the login page is visibly ready, while preserving a hard failure if the site remains unavailable.
