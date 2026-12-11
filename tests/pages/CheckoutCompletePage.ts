@@ -1,8 +1,9 @@
 import { AuthenticatedPage } from "./AuthenticatedPage";
+import { locators } from "./locators";
 
 export class CheckoutCompletePage extends AuthenticatedPage {
   private readonly confirmationMessage = this.page.getByText(
-    "Thank you for your order!",
+    locators.checkout.confirmationMessage,
     { exact: true },
   );
 

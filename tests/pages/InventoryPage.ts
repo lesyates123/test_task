@@ -1,17 +1,21 @@
 import { AuthenticatedPage } from "./AuthenticatedPage";
+import { locators } from "./locators";
 
 export class InventoryPage extends AuthenticatedPage {
-  private readonly pageTitle = this.page.getByText("Products", {
+  private readonly pageTitle = this.page.getByText(locators.catalog.title, {
     exact: true,
   });
-  private readonly inventoryItems = this.page.locator(".inventory_item");
-  private readonly productNames = this.page.locator(".inventory_item_name");
-  private readonly productPrices = this.page.locator(".inventory_item_price");
-  private readonly addToCartButtons = this.page.getByRole("button", {
-    name: "Add to cart",
-  });
-  private readonly sortSelect = this.page.getByRole("combobox", {
-    name: "Sort products",
+  private readonly inventoryItems = this.page.locator(locators.inventory.item);
+  private readonly productNames = this.page.locator(locators.inventory.name);
+  private readonly productPrices = this.page.locator(locators.inventory.price);
+  private readonly addToCartButtons = this.page.getByRole(
+    locators.roles.button,
+    {
+    name: locators.catalog.addToCartButton,
+    },
+  );
+  private readonly sortSelect = this.page.getByRole(locators.roles.combobox, {
+    name: locators.catalog.sortCombobox,
   });
 
   getPageTitle() {

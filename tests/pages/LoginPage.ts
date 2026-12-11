@@ -1,5 +1,6 @@
 import { expect } from "@playwright/test";
 import { BasePage } from "./BasePage";
+import { locators } from "./locators";
 
 type Credentials = {
   username: string;
@@ -7,12 +8,16 @@ type Credentials = {
 };
 
 export class LoginPage extends BasePage {
-  private readonly usernameInput = this.page.getByPlaceholder("Username");
-  private readonly passwordInput = this.page.getByPlaceholder("Password");
-  private readonly loginButton = this.page.getByRole("button", {
-    name: "Login",
+  private readonly usernameInput = this.page.getByPlaceholder(
+    locators.login.usernamePlaceholder,
+  );
+  private readonly passwordInput = this.page.getByPlaceholder(
+    locators.login.passwordPlaceholder,
+  );
+  private readonly loginButton = this.page.getByRole(locators.roles.button, {
+    name: locators.login.loginButton,
   });
-  private readonly errorMessage = this.page.locator('[data-test="error"]');
+  private readonly errorMessage = this.page.locator(locators.login.error);
 
   async login(credentials: Credentials): Promise<void> {
     await expect(async () => {

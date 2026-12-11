@@ -1,4 +1,5 @@
 import { AuthenticatedPage } from "./AuthenticatedPage";
+import { locators } from "./locators";
 
 type CheckoutCustomer = {
   firstName: string;
@@ -7,14 +8,22 @@ type CheckoutCustomer = {
 };
 
 export class CheckoutPage extends AuthenticatedPage {
-  private readonly firstNameInput = this.page.getByPlaceholder("First Name");
-  private readonly lastNameInput = this.page.getByPlaceholder("Last Name");
-  private readonly postalCodeInput =
-    this.page.getByPlaceholder("Zip/Postal Code");
-  private readonly continueButton = this.page.getByRole("button", {
-    name: "Continue",
-  });
-  private readonly errorMessage = this.page.locator('[data-test="error"]');
+  private readonly firstNameInput = this.page.getByPlaceholder(
+    locators.checkout.firstNamePlaceholder,
+  );
+  private readonly lastNameInput = this.page.getByPlaceholder(
+    locators.checkout.lastNamePlaceholder,
+  );
+  private readonly postalCodeInput = this.page.getByPlaceholder(
+    locators.checkout.postalCodePlaceholder,
+  );
+  private readonly continueButton = this.page.getByRole(
+    locators.roles.button,
+    {
+    name: locators.checkout.continueButton,
+    },
+  );
+  private readonly errorMessage = this.page.locator(locators.checkout.error);
 
   async fillCustomerDetails(customer: CheckoutCustomer): Promise<void> {
     await this.firstNameInput.fill(customer.firstName);

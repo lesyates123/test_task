@@ -1,14 +1,18 @@
 import { AuthenticatedPage } from "./AuthenticatedPage";
+import { locators } from "./locators";
 
 export class CartPage extends AuthenticatedPage {
-  private readonly cartItems = this.page.locator(".cart_item");
-  private readonly itemNames = this.page.locator(".inventory_item_name");
-  private readonly removeButton = this.page.getByRole("button", {
-    name: "Remove",
+  private readonly cartItems = this.page.locator(locators.cart.item);
+  private readonly itemNames = this.page.locator(locators.inventory.name);
+  private readonly removeButton = this.page.getByRole(locators.roles.button, {
+    name: locators.cartPage.removeButton,
   });
-  private readonly checkoutButton = this.page.getByRole("button", {
-    name: "Checkout",
-  });
+  private readonly checkoutButton = this.page.getByRole(
+    locators.roles.button,
+    {
+    name: locators.cartPage.checkoutButton,
+    },
+  );
 
   getCartItems() {
     return this.cartItems;
