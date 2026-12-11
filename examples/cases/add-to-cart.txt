@@ -1,0 +1,6 @@
+Test case: Add a product to the cart
+Steps:
+1. Log in as standard_user.
+2. Click Add to cart for the first product.
+3. Open the cart.
+Expected result: The cart badge is 1 and the cart contains one item.

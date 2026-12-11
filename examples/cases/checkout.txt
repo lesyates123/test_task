@@ -1,0 +1,7 @@
+Test case: Complete checkout
+Steps:
+1. Log in as standard_user.
+2. Add the first product to the cart.
+3. Proceed to checkout and enter Ada Lovelace and ZIP 01001.
+4. Continue and finish the order.
+Expected result: The confirmation Thank you for your order! is visible.

@@ -1,0 +1,21 @@
+{
+  "name": "saucedemo-restful-booker-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright UI and API test suite for Sauce Demo and Restful Booker",
+  "scripts": {
+    "build": "tsc",
+    "test": "playwright test",
+    "test:ui": "playwright test tests/ui",
+    "test:api": "playwright test tests/api",
+    "test:generated": "playwright test --config playwright.generated.config.ts",
+    "generate:test": "tsx src/generate-test.ts",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^24.10.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}

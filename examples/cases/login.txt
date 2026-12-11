@@ -1,0 +1,6 @@
+Test case: Successful login
+Steps:
+1. Open the Sauce Demo login page.
+2. Enter standard_user and secret_sauce.
+3. Click Login.
+Expected result: The inventory page opens and Products is visible.
