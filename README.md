@@ -146,7 +146,7 @@ Expected result: The confirmation Thank you for your order! is visible.
 ```
 
 Generated: [examples/generated/checkout.spec.ts](examples/generated/checkout.spec.ts)  
-Result: passed after manual formatting of one long assertion; behavior and selectors were unchanged.
+Result: passed. An initial manual formatting adjustment was later incorporated into the generator template; the generated output now matches the checked-in example.
 
 ## Bug reports
 
