@@ -35,6 +35,6 @@ test("checkout rejects an empty required field", async ({
   await checkoutPage.continueCheckout();
 
   await expect(checkoutPage.getErrorMessage()).toHaveText(
-    "Error: First Name is required",
+    testData.expected.checkoutRequiredFieldError,
   );
 });

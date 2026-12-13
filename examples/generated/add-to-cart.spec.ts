@@ -8,7 +8,11 @@ test("Add a product to the cart", async ({
 }) => {
   await loginPage.login(testData.users.standard);
   await inventoryPage.addFirstProductToCart();
-  await expect(inventoryPage.getCartBadge()).toHaveText("1");
+  await expect(inventoryPage.getCartBadge()).toHaveText(
+    testData.expected.cartBadgeCount,
+  );
   await inventoryPage.openCart();
-  await expect(cartPage.getCartItems()).toHaveCount(1);
+  await expect(cartPage.getCartItems()).toHaveCount(
+    testData.expected.cartItemCount,
+  );
 });

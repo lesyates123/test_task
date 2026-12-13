@@ -7,7 +7,9 @@ test("standard_user logs in and sees the catalog", async ({
 }) => {
   await loginPage.login(testData.users.standard);
 
-  await expect(inventoryPage.getUrl()).toMatch(/inventory\.html$/);
+  await expect(inventoryPage.getUrl()).toMatch(testData.expected.inventoryUrl);
   await expect(inventoryPage.getPageTitle()).toBeVisible();
-  await expect(inventoryPage.getInventoryItems()).toHaveCount(6);
+  await expect(inventoryPage.getInventoryItems()).toHaveCount(
+    testData.expected.catalogItemCount,
+  );
 });

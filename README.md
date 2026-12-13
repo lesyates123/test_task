@@ -48,7 +48,7 @@ UI tests use a layered POM:
 - `LoginPage`, `InventoryPage`, `CartPage`, `CheckoutPage`, `CheckoutOverviewPage`, and `CheckoutCompletePage` own page-specific selectors and actions.
 - All locator names and CSS selectors are centralized in `tests/pages/locators.ts`.
 - `tests/fixtures/ui.ts` provides page objects through fixtures and adds `beforeEach`/`afterEach` hooks.
-- `testData` fixture owns credentials, checkout customer details, and sort options; specs do not pass those values as literals.
+- `testData` fixture owns credentials, checkout customer details, sort options, and expected assertion values (texts, counts, and URL pattern); specs do not pass those values as literals.
 
 The `beforeEach` hook retries navigation until the login page is ready; `afterEach` fails tests on uncaught browser page errors.
 

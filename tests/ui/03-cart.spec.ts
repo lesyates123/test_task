@@ -9,11 +9,15 @@ test("adding a product updates the cart badge and cart contents", async ({
   await loginPage.login(testData.users.standard);
   await inventoryPage.addFirstProductToCart();
 
-  await expect(inventoryPage.getCartBadge()).toHaveText("1");
+  await expect(inventoryPage.getCartBadge()).toHaveText(
+    testData.expected.cartBadgeCount,
+  );
   await inventoryPage.openCart();
-  await expect(cartPage.getCartItems()).toHaveCount(1);
+  await expect(cartPage.getCartItems()).toHaveCount(
+    testData.expected.cartItemCount,
+  );
   await expect(cartPage.getFirstItemName()).toHaveText(
-    "Sauce Labs Backpack",
+    testData.expected.firstProductName,
   );
 });
 
@@ -28,6 +32,10 @@ test("removing a product clears the cart", async ({
   await inventoryPage.openCart();
   await cartPage.removeFirstItem();
 
-  await expect(cartPage.getCartItems()).toHaveCount(0);
-  await expect(cartPage.getCartBadge()).toHaveCount(0);
+  await expect(cartPage.getCartItems()).toHaveCount(
+    testData.expected.emptyCartItemCount,
+  );
+  await expect(cartPage.getCartBadge()).toHaveCount(
+    testData.expected.emptyCartBadgeCount,
+  );
 });

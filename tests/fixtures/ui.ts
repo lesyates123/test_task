@@ -40,6 +40,25 @@ type TestData = {
     priceAscending: "lohi";
     priceDescending: "hilo";
   };
+  expected: {
+    inventoryUrl: RegExp;
+    catalogItemCount: number;
+    firstProductName: string;
+    firstProductPrice: string;
+    sortedProductNames: {
+      nameDescending: string;
+      nameAscending: string;
+      priceAscending: string;
+      priceDescending: string;
+    };
+    cartItemCount: number;
+    emptyCartItemCount: number;
+    cartBadgeCount: string;
+    emptyCartBadgeCount: number;
+    checkoutRequiredFieldError: string;
+    invalidCredentialsError: string;
+    lockedOutUserError: string;
+  };
 };
 
 const pageErrors = new WeakMap<import("@playwright/test").Page, string[]>();
@@ -70,6 +89,25 @@ export const test = base.extend<UiFixtures>({
       nameAscending: "az",
       priceAscending: "lohi",
       priceDescending: "hilo",
+    },
+    expected: {
+      inventoryUrl: /inventory\.html$/,
+      catalogItemCount: 6,
+      firstProductName: "Sauce Labs Backpack",
+      firstProductPrice: "$29.99",
+      sortedProductNames: {
+        nameDescending: "Test.allTheThings() T-Shirt (Red)",
+        nameAscending: "Sauce Labs Backpack",
+        priceAscending: "Sauce Labs Onesie",
+        priceDescending: "Sauce Labs Fleece Jacket",
+      },
+      cartItemCount: 1,
+      emptyCartItemCount: 0,
+      cartBadgeCount: "1",
+      emptyCartBadgeCount: 0,
+      checkoutRequiredFieldError: "Error: First Name is required",
+      invalidCredentialsError: "Username and password do not match",
+      lockedOutUserError: "Sorry, this user has been locked out",
     },
   },
   loginPage: async ({ page }, use) => {

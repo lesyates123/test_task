@@ -36,7 +36,7 @@ function renderTest(caseText: string): string {
 
 test(${titleLiteral}, async ({ testData, loginPage, inventoryPage }) => {
   await loginPage.login(testData.users.standard);
-  await expect(inventoryPage.getUrl()).toMatch(/inventory\\.html$/);
+  await expect(inventoryPage.getUrl()).toMatch(testData.expected.inventoryUrl);
   await expect(inventoryPage.getPageTitle()).toBeVisible();
 });
 `;
@@ -80,9 +80,13 @@ test(${titleLiteral}, async ({
 }) => {
   await loginPage.login(testData.users.standard);
   await inventoryPage.addFirstProductToCart();
-  await expect(inventoryPage.getCartBadge()).toHaveText("1");
+  await expect(inventoryPage.getCartBadge()).toHaveText(
+    testData.expected.cartBadgeCount,
+  );
   await inventoryPage.openCart();
-  await expect(cartPage.getCartItems()).toHaveCount(1);
+  await expect(cartPage.getCartItems()).toHaveCount(
+    testData.expected.cartItemCount,
+  );
 });
 `;
   }
